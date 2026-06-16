@@ -1,0 +1,159 @@
+:root {
+  --sidebar-bg: #1e293b;
+  --sidebar-text: #f8fafc;
+  --body-bg: #f1f5f9;
+  --text: #0f172a;
+  --active: #3b82f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f8fafc;
+}
+
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 220px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: width 0.25s ease;
+}
+
+.layout.collapsed .sidebar {
+  width: 80px;
+}
+
+.toggle-btn {
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: var(--sidebar-text);
+  border-radius: 6px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.brand {
+  margin: 0;
+  font-size: 18px;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-item {
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  text-align: left;
+  background: transparent;
+  color: var(--sidebar-text);
+  cursor: pointer;
+}
+
+.menu-item.active {
+  background: var(--active);
+}
+
+.main {
+  flex: 1;
+  background: var(--body-bg);
+  color: var(--text);
+  padding: 24px;
+}
+
+.main h1 {
+  margin-top: 0;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.content-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.content-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.content-card p {
+  margin: 0;
+  color: #334155;
+}
+
+.task-box {
+  margin-top: 16px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.task-box h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.task-box ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.task-box li {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .layout.collapsed .sidebar,
+  .sidebar {
+    width: 100%;
+  }
+
+  .menu-list {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .menu-item {
+    min-width: 110px;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
